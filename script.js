@@ -141,7 +141,7 @@
         const since = now - BDAY;
         if (since < DAY) {
           label.textContent = "It's today";
-          grid.innerHTML = '<p class="countdown__msg">Happy birthday, Betsy!</p>';
+          grid.innerHTML = '<p class="countdown__msg">Happy birthday, Mom!</p>';
         } else {
           const n = Math.floor(since / DAY);
           label.textContent = 'Forty-eight, officially';
@@ -263,7 +263,7 @@
       btn.disabled = true;
       if (!G) {
         votes.forEach(v => { v.style.transform = 'rotateY(180deg)'; });
-        host.innerHTML = 'Seven votes. <b>Betsy, you are the Sole Survivor.</b>';
+        host.innerHTML = 'Seven votes. <b>Mom, you are the Sole Survivor.</b>';
         oldT.classList.add('is-out'); newT.classList.remove('is-out');
         btn.style.display = 'none';
         return;
@@ -275,12 +275,12 @@
         tl.call(() => setHost(`${ord[i]} vote…`), null, `+=${gaps[i]}`);
         tl.to(v, { rotationY: 180, duration: reduce ? 0 : .9, ease: 'power3.inOut' }, `+=${reduce ? 0 : .7}`);
         tl.fromTo(v.parentElement, { y: 0 }, { y: -10, duration: .25, yoyo: true, repeat: 1, ease: 'power2.out' }, '<.5');
-        const say = v.parentElement.dataset.say || 'Betsy.';
+        const say = v.parentElement.dataset.say || 'Mom.';
         tl.call(() => setHost(`${ord[i]} vote… <b>${say}</b>`), null, '<.2');
       });
       tl.call(() => setHost("That's seven. That's enough."), null, '+=1.1');
       tl.call(() => {
-        setHost('Betsy — <b>you are the Sole Survivor.</b>');
+        setHost('Mom — <b>you are the Sole Survivor.</b>');
         section.classList.add('is-winner');
         const r = section.getBoundingClientRect();
         confetti.burst({ x: window.innerWidth / 2, y: Math.max(80, r.top + r.height * .5), count: 160 });
@@ -291,7 +291,7 @@
       tl.fromTo($$('.smoke i', oldT), { opacity: .7, y: 0, scale: .6 }, { opacity: 0, y: -140, scale: 2.6, duration: 2.2, stagger: .25, ease: 'power1.out' }, '<.3');
       tl.call(() => newT.classList.remove('is-out'), null, '+=.4');
       tl.fromTo($('.flame', newT), { scale: 0, xPercent: -50, x: 0 }, { scale: 1, duration: 1, ease: 'elastic.out(1, .5)' }, '<');
-      tl.call(() => setHost('Forty-eight is lit. <b>Happy birthday, Betsy.</b>'), null, '+=.6');
+      tl.call(() => setHost('Forty-eight is lit. <b>Happy birthday, Mom.</b>'), null, '+=.6');
     });
   }
 
@@ -508,7 +508,11 @@
     /* ---- finale ---- */
     G.from('.finale__line, .finale__title em', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.finale__title', start: 'top 85%' } });
     G.from('.cake', { y: 80, scale: .85, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.cake-wrap', start: 'top 85%' } });
-    G.from('[data-sign] > *', { y: 30, opacity: 0, duration: .9, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '[data-sign]', start: 'top 92%' } });
+    const noteTl = G.timeline({ scrollTrigger: { trigger: '[data-note]', start: 'top 80%' } });
+    noteTl
+      .from('[data-note]', { y: 120, rotate: 6, opacity: 0, duration: 1.3, ease: 'expo.out' })
+      .from('.note__tape', { scale: 1.6, opacity: 0, duration: .5, stagger: .1, ease: 'back.out(2)' }, '-=.8')
+      .fromTo('.note__line', { clipPath: 'inset(-10% 100% -10% 0)' }, { clipPath: 'inset(-10% -20% -10% 0)', duration: 1.1, stagger: .35, ease: 'power2.inOut', clearProps: 'clipPath' }, '-=.4');
 
     // Recalculate after fonts settle
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());

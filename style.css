@@ -436,9 +436,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: none;
 }
 
+@media (min-width: 761px) and (max-width: 1100px) {
+  .badge { top: 6.5rem; }
+}
 @media (max-width: 760px) {
   .hero { padding-top: 5.5rem; }
-  .hero__name { font-size: 39vw; }
+  .hero__name { font-size: 37vw; }
   .hero__happy { font-size: 10vw; }
   .hero__foot { grid-template-columns: 1fr; }
   .countdown { justify-items: start; }
@@ -1178,18 +1181,54 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .puffs circle { fill: #B8AFA6; opacity: 0; }
 
-.sign { margin-top: clamp(3rem, 6vw, 4.5rem); }
-.sign__love { margin: 0; font-size: 2rem; color: var(--pen); }
-.sign__names {
-  margin: .2rem 0 .8rem;
-  font-family: var(--serif);
-  font-size: clamp(2rem, 4.5vw, 3.6rem);
-  letter-spacing: -.02em;
-  line-height: 1;
+/* the handwritten note */
+.note {
+  position: relative;
+  width: min(100%, 40rem);
+  margin: clamp(4rem, 8vw, 6rem) auto 0;
+  padding: clamp(2.4rem, 5vw, 3.6rem) clamp(1.6rem, 5vw, 3.6rem) clamp(2rem, 4vw, 3rem);
+  text-align: left;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .55), transparent 30%),
+    var(--sheet);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, .04),
+    0 28px 60px -24px rgba(34, 22, 15, .45),
+    0 8px 18px -10px rgba(34, 22, 15, .25);
+  transform: rotate(-1.2deg);
 }
-.sign__names i { font-weight: 300; color: var(--muted); }
-.sign__plus { margin: 0; color: var(--muted); }
-.finale.is-lit .sign__plus, .finale.is-lit .sign__names i { color: var(--ink-2); }
+.note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, transparent 0 calc(2.6rem - 1px), rgba(0, 128, 198, .12) calc(2.6rem - 1px) 2.6rem);
+  background-position: 0 1.9rem;
+  -webkit-mask: linear-gradient(180deg, transparent 0 2.2rem, #000 2.2rem);
+          mask: linear-gradient(180deg, transparent 0 2.2rem, #000 2.2rem);
+}
+.note__tape {
+  position: absolute;
+  top: -.9rem;
+  width: 6.5rem;
+  height: 1.9rem;
+  background: rgba(255, 196, 37, .55);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+}
+.note__tape--l { left: 1.4rem; transform: rotate(-8deg); }
+.note__tape--r { right: 1.4rem; transform: rotate(7deg); }
+.note__body {
+  position: relative;
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  line-height: 2.6rem;
+  color: #1D2E5C;
+}
+.note__line { margin: 0 0 1.3rem; white-space: pre-line; }
+.note__hi { font-size: 1.3em; color: var(--pen); }
+.note__sign { margin: 1.4rem 0 0; padding-right: .2em; text-align: right; }
+.note__sign b { font-size: 1.5em; font-weight: 700; }
 
 /* ---------- footer ---------- */
 .footer {
