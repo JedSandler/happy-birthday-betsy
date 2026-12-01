@@ -12,7 +12,6 @@
   const ST = window.ScrollTrigger;
   const motion = !!(G && ST) && !reduce;
 
-  const BIRTH = new Date(1978, 11, 8);
   const BDAY = new Date(2026, 11, 8);
   const DAY = 864e5;
 
@@ -26,7 +25,7 @@
     c.className = 'confetti';
     document.body.appendChild(c);
     const ctx = c.getContext('2d');
-    const colors = ['#FFC425', '#0080C6', '#B31B1B', '#9BC53D', '#F3EBDD', '#2F241D', '#8CC8EC'];
+    const colors = ['#FFC425', '#0080C6', '#B31B1B', '#F3EBDD', '#2F241D', '#8CC8EC'];
     let parts = [];
     let raf = null;
     let W = 0, H = 0, dpr = 1;
@@ -44,7 +43,6 @@
     const rand = (a, b) => a + Math.random() * (b - a);
 
     function make(opts, rain) {
-      const kiwi = opts.kiwi && Math.random() < (opts.kiwiRatio ?? 1);
       return {
         x: rain ? rand(0, W) : opts.x,
         y: rain ? rand(-H * .6, -20) : opts.y,
@@ -54,24 +52,12 @@
         vr: rand(-.2, .2),
         tilt: rand(0, Math.PI * 2),
         vt: rand(.05, .18),
-        w: kiwi ? rand(12, 22) : rand(7, 13),
+        w: rand(7, 13),
         h: rand(4, 8),
         color: colors[(Math.random() * colors.length) | 0],
-        shape: kiwi ? 'kiwi' : (Math.random() < .25 ? 'circle' : 'rect'),
+        shape: Math.random() < .25 ? 'circle' : 'rect',
         drag: rain ? .995 : .985,
       };
-    }
-
-    function drawKiwi(p) {
-      const r = p.w / 2;
-      ctx.fillStyle = '#6E4B2A'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
-      ctx.fillStyle = '#9BC53D'; ctx.beginPath(); ctx.arc(0, 0, r * .86, 0, 7); ctx.fill();
-      ctx.fillStyle = '#F1F0C6'; ctx.beginPath(); ctx.arc(0, 0, r * .25, 0, 7); ctx.fill();
-      ctx.fillStyle = '#1B160A';
-      for (let i = 0; i < 8; i++) {
-        const a = i / 8 * Math.PI * 2;
-        ctx.beginPath(); ctx.arc(Math.cos(a) * r * .45, Math.sin(a) * r * .45, Math.max(1, r * .07), 0, 7); ctx.fill();
-      }
     }
 
     function loop() {
@@ -84,15 +70,10 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        if (p.shape === 'kiwi') {
-          ctx.scale(1, Math.abs(Math.cos(p.tilt)) * .6 + .4);
-          drawKiwi(p);
-        } else {
-          ctx.fillStyle = p.color;
-          ctx.scale(1, Math.cos(p.tilt));
-          if (p.shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, p.h * .7, 0, 7); ctx.fill(); }
-          else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        }
+        ctx.fillStyle = p.color;
+        ctx.scale(1, Math.cos(p.tilt));
+        if (p.shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, p.h * .7, 0, 7); ctx.fill(); }
+        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       }
       parts = parts.filter(p => p.y < H + 60);
@@ -139,23 +120,6 @@
     };
     walk(el);
     return $$('.wi', el);
-  }
-
-  const toastEl = $('[data-toast]');
-  let toastTimer;
-  function toast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    clearTimeout(toastTimer);
-    if (G) {
-      G.killTweensOf(toastEl);
-      G.set(toastEl, { xPercent: -50, x: 0, y: 0 });
-      G.fromTo(toastEl, { yPercent: 160 }, { yPercent: 0, duration: .6, ease: 'expo.out' });
-      toastTimer = setTimeout(() => G.to(toastEl, { yPercent: 160, duration: .5, ease: 'power3.in' }), 3200);
-    } else {
-      toastEl.style.transform = 'translate(-50%, 0)';
-      toastTimer = setTimeout(() => { toastEl.style.transform = ''; }, 3200);
-    }
   }
 
   /* ---------------------------------------------------------
@@ -205,61 +169,6 @@
     if (tick()) {
       const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000);
     }
-  }
-
-  function initDaysAlive() {
-    const n = Math.floor((Date.now() - BIRTH.getTime()) / DAY);
-    $$('[data-days-alive]').forEach(el => { el.textContent = n.toLocaleString('en-US'); });
-  }
-
-  /* ---------------------------------------------------------
-     Kiwi hunt
-     --------------------------------------------------------- */
-  function initKiwis() {
-    const kiwis = $$('[data-kiwi]');
-    const total = kiwis.length;
-    const hud = $('[data-hud]');
-    const count = $('[data-kiwi-count]');
-    let found = 0;
-    $$('[data-kiwi-total]').forEach(el => { el.textContent = total; });
-
-    const lines = [
-      'Kiwi located. One down.',
-      'Another kiwi. Naturally.',
-      'Three kiwis. This is becoming a pattern.',
-      "Four. We said we wouldn't talk about this.",
-      'Five. One more is out there, somewhere.',
-      'Six?! How many kiwis are there?',
-    ];
-
-    kiwis.forEach(k => k.addEventListener('click', () => {
-      if (k.classList.contains('is-found')) return;
-      k.classList.add('is-found');
-      k.style.transition = 'none';
-      found++;
-      count.textContent = found;
-      const r = k.getBoundingClientRect();
-      confetti.burst({ x: r.left + r.width / 2, y: r.top + r.height / 2, count: 18, kiwi: true, kiwiRatio: .5, power: .55 });
-      if (G) {
-        G.to(k, { rotation: '+=540', scale: 0, duration: .8, ease: 'back.in(2)', onComplete: () => { k.style.visibility = 'hidden'; } });
-        G.fromTo(hud, { scale: 1.25 }, { scale: 1, duration: .8, ease: 'elastic.out(1, .4)' });
-      } else {
-        k.style.visibility = 'hidden';
-      }
-      if (found === total) {
-        hud.classList.add('is-complete');
-        toast(`All ${total} kiwis found. Of course it was you, Betsy.`);
-        setTimeout(() => confetti.rain({ count: 120, kiwi: true, kiwiRatio: .6 }), 350);
-      } else {
-        toast(lines[Math.min(found - 1, lines.length - 1)]);
-      }
-    }));
-
-    hud?.addEventListener('click', () => {
-      const target = $('#case-file');
-      if (window.__lenis) window.__lenis.scrollTo(target, { offset: -40, duration: 1.6 });
-      else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    });
   }
 
   /* ---------------------------------------------------------
@@ -366,7 +275,8 @@
         tl.call(() => setHost(`${ord[i]} vote…`), null, `+=${gaps[i]}`);
         tl.to(v, { rotationY: 180, duration: reduce ? 0 : .9, ease: 'power3.inOut' }, `+=${reduce ? 0 : .7}`);
         tl.fromTo(v.parentElement, { y: 0 }, { y: -10, duration: .25, yoyo: true, repeat: 1, ease: 'power2.out' }, '<.5');
-        tl.call(() => setHost(`${ord[i]} vote… <b>Betsy.</b>`), null, '<.2');
+        const say = v.parentElement.dataset.say || 'Betsy.';
+        tl.call(() => setHost(`${ord[i]} vote… <b>${say}</b>`), null, '<.2');
       });
       tl.call(() => setHost("That's seven. That's enough."), null, '+=1.1');
       tl.call(() => {
@@ -595,11 +505,6 @@
     });
     G.from('.torch', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .15, scrollTrigger: { trigger: '#tribal', start: 'top 60%' } });
 
-    /* ---- kiwi ---- */
-    G.fromTo('.kiwi__slice', { rotate: -120, scale: .7 }, { rotate: 200, scale: 1, ease: 'none', scrollTrigger: { trigger: '#case-file', start: 'top bottom', end: 'bottom top', scrub: 1 } });
-    G.from('[data-stamp]', { scale: 3, opacity: 0, rotate: 10, duration: .6, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.dossier', start: 'top 60%' } });
-    G.from('.facts > div', { opacity: 0, x: -30, duration: .7, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.facts', start: 'top 80%' } });
-
     /* ---- finale ---- */
     G.from('.finale__line, .finale__title em', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.finale__title', start: 'top 85%' } });
     G.from('.cake', { y: 80, scale: .85, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.cake-wrap', start: 'top 85%' } });
@@ -649,8 +554,7 @@
       .from('.hero__kicker', { opacity: 0, y: -10, duration: .8, ease: 'expo.out' }, '-=1.2')
       .from('.hero__foot', { opacity: 0, y: 30, duration: 1, ease: 'expo.out' }, '-=.9')
       .from('.badge', { scale: 0, rotate: -180, duration: 1.2, ease: 'expo.out' }, '-=1')
-      .from('.topbar', { yPercent: -100, opacity: 0, duration: .8, ease: 'expo.out' }, '-=1')
-      .to('[data-hud]', { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, '-=.4');
+      .from('.topbar', { yPercent: -100, opacity: 0, duration: .8, ease: 'expo.out' }, '-=1');
     return tl;
   }
 
@@ -659,8 +563,6 @@
     if (!motion) {
       loader?.remove();
       root.classList.remove('is-loading');
-      const hud = $('[data-hud]');
-      if (hud) { hud.style.opacity = 1; hud.style.transform = 'none'; }
       return;
     }
     const yearEl = $('[data-loader-year]');
@@ -690,8 +592,6 @@
      Boot
      --------------------------------------------------------- */
   initCountdown();
-  initDaysAlive();
-  initKiwis();
   const treeGroups = initTree();
   initTribal();
   initFinale();
