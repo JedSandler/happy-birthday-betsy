@@ -1,5 +1,5 @@
-# Happy Birthday, Betsy — Vol. 48
+# Happy birthday, Mom
 
-A birthday site for Betsy Katz Sandler (12.08.1978).
+A birthday crossword, one clue at a time. Plain HTML, CSS and JS with GSAP from a CDN, no build step.
 
-Plain HTML/CSS/JS with GSAP, ScrollTrigger and Lenis loaded from a CDN. No build step: open `index.html` or serve the folder.
+The clues and the card are in `puzzle.js`. The grid lays itself out from whatever answers are in there.
