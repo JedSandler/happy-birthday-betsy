@@ -1,20 +1,18 @@
-/* Everything Mom reads. Ten clues, in the order she gets them.
-   answer: 3 to 10 letters (spaces don't count)
-   yay:    what pops up when she gets it right
-   color:  powder, carnelian, violet, gold or green */
+/* The nine clues, in the order Mom gets them.
+   at: [row, column] of the first letter in the 13 x 22 grid. */
 window.PUZZLE = {
-  clues: [
-    { clue: 'The powder blue team you yell at on Sundays', answer: 'Chargers', yay: 'Bolt up!', color: 'powder' },
-    { clue: 'Where you went to college', answer: 'Cornell', yay: 'Go Big Red!', color: 'carnelian' },
-    { clue: 'Your law school, in two words', answer: 'NYU Law', yay: 'No objections here.', color: 'violet' },
-    { clue: 'The team whose year it is, every year', answer: 'Padres', yay: 'This is the year.', color: 'gold' },
-    { clue: 'You would outwit, outplay and outlast everyone on this show', answer: 'Survivor', yay: 'The tribe has spoken.', color: 'green' },
-    { clue: 'The grade lucky enough to get you for math', answer: 'Sixth', yay: 'Correct, Ms. Katz Sandler.', color: 'powder' },
-    { clue: 'Abby and Jordan, to you', answer: 'Sisters', yay: 'The original alliance.', color: 'carnelian' },
-    { clue: 'The one you married', answer: 'Scott', yay: 'Good pick.', color: 'violet' },
-    { clue: 'The Sandler kid who did not make this crossword', answer: 'Tate', yay: 'Four letters, no notes.', color: 'gold' },
-    { clue: 'The Sandler kid who did', answer: 'Jed', yay: 'Hi, Mom.', color: 'green' },
+  rows: 13,
+  cols: 22,
+  words: [
+    { clue: 'An infamous family fruit', answer: 'KIWI', at: [6, 19], dir: 'down' },
+    { clue: 'School where you were given liberty!', answer: 'PATRICKHENRY', at: [0, 4], dir: 'down' },
+    { clue: 'It’s here or nowhere', answer: 'NEWYORK', at: [1, 11], dir: 'down' },
+    { clue: 'It’s anywhere but here', answer: 'ROSEBOWL', at: [5, 7], dir: 'down' },
+    { clue: 'Something to pack for camp', answer: 'TOILETREES', at: [2, 4], dir: 'across' },
+    { clue: 'An iconic person you interviewed', answer: 'ELIZABETHDOLE', at: [12, 6], dir: 'across' },
+    { clue: 'A favorite movie of yours in Zihuatanejo', answer: 'THESHAWSHANKREDEMPTION', at: [7, 0], dir: 'across' },
+    { clue: 'Worst QB ever!', answer: 'JUSTINHERBERT', at: [0, 13], dir: 'down' },
+    { clue: 'Best mom ever!', answer: 'ME', at: [11, 18], dir: 'down' },
   ],
-  // The handwritten card at the end. One string per paragraph.
-  card: { hi: 'Mom,', lines: ['Happy birthday!'], sign: 'Jed' },
+  end: ['Happy', 'Birthday', 'Mom!'],
 };
