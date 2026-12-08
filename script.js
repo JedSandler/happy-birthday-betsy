@@ -3,6 +3,7 @@
   const G = window.gsap;
   const $ = (s, el = document) => el.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const Card = window.Card, Sound = window.Sound;
   const GOLD = [255, 196, 37];
   const FONT = 'Jost, Futura, "Century Gothic", sans-serif';
 
@@ -230,7 +231,7 @@
   }
 
   /* ---------- the ending: every line in the grid becomes a letter ---------- */
-  const end = $('[data-end]'), endText = $('[data-end-text]'), sign = $('[data-sign]');
+  const end = $('[data-end]'), endText = $('[data-end-text]');
   const HEAVY = 700;
   endText.setAttribute('aria-label', P.end.join(' '));
   endText.innerHTML = P.end.map(t => `<span aria-hidden="true">${[...t.toUpperCase()].map(ch => `<i>${ch}</i>`).join('')}</span>`).join('');
@@ -303,11 +304,13 @@
 
   function finish() {
     state.over = true; state.busy = true; state.w = null;
+    Sound.stayAwake();
     live.textContent = P.end.join(' ');
     document.title = 'Happy Birthday Mom!';
     moveTo(-1);
     G.to(clueEl.querySelectorAll('.wi'), { yPercent: -120, duration: .5, stagger: .03, ease: 'power3.in' });
     G.to([keys, hintBtn], { autoAlpha: 0, duration: .4 });
+    G.set(clueEl, { autoAlpha: 0, delay: 1 });
     const b = { cx: area.cx, cy: area.cy };
     measure();
     G.fromTo(area, b, { cx: innerWidth / 2, cy: innerHeight / 2, duration: 1.5, ease: 'power3.inOut' });
@@ -368,7 +371,7 @@
       .to(end, { opacity: 1, duration: .4, ease: 'none' })
       .to(f, { a: 0, duration: .35, ease: 'none' }, '-=.1')
       .to(glyphs, { '--w': HEAVY, duration: 1.3, stagger: .07, ease: 'elastic.out(1, .6)' }, '-=.15')
-      .to(sign, { opacity: 1, duration: 1.2 }, '-=.3');
+      .call(() => Card.open(glyphs), null, '+=1.2');
     if (reduce) tl.progress(1);
   }
 
@@ -405,22 +408,24 @@
   });
   addEventListener('resize', () => {
     size();
-    if (finale) { finale = () => {}; sizeEnd(); G.getById('ending')?.progress(1); return; }
+    if (finale) { finale = () => {}; sizeEnd(); G.getById('ending')?.progress(1); Card.fit(); return; }
     measure(); G.killTweensOf(cam); Object.assign(cam, shot());
   });
 
   /* ---------- start ---------- */
   function begin() {
     size(); measure();
-    const n = store.get();
+    const skip = location.hash === '#card'; // jump to the ending without solving it all again
+    const n = skip ? words.length : store.get();
     for (let i = 0; i < n; i++) words[i].cells.forEach(q => { q.v = q.ch; q.done = true; q.edges.forEach(e => { e.dark = .3; }); });
     allCells.forEach(q => { if (q.done) q.a = 0; });
     Object.assign(cam, shot());
     G.ticker.add(draw);
     allEdges.forEach(e => G.to(e, { grow: 1, duration: .7, delay: (e.r + e.c) / (rows + cols) * 1.3 + Math.random() * .15, ease: 'power3.out' }));
     G.to(allCells.filter(q => q.done), { a: 1, duration: .5, delay: 1.3 });
+    if (skip) { say('Tap anywhere'); addEventListener('click', finish, { once: true }); addEventListener('keydown', () => dispatchEvent(new Event('click')), { once: true }); return; }
     G.delayedCall(reduce ? 0 : 1.7, () => goTo(n));
   }
-  const fonts = document.fonts ? Promise.all(['100', '400', '500', '700'].map(w => document.fonts.load(`${w} 40px Jost`))) : Promise.resolve();
+  const fonts = document.fonts ? Promise.all(['100', '400', '500', '700'].map(w => document.fonts.load(`${w} 40px Jost`)).concat(document.fonts.load('40px "Nothing You Could Do"', 'Mé’'))) : Promise.resolve();
   Promise.race([fonts.catch(() => {}), new Promise(r => setTimeout(r, 2500))]).then(begin);
 })();

@@ -45,4 +45,22 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: n
 .end h2 { font-size: 100px; line-height: .98; text-align: center; white-space: nowrap; font-kerning: none; letter-spacing: .015em; margin-right: -.015em; }
 .end h2 > span { display: block; }
 .end h2 i { font-style: normal; --w: 100; font-variation-settings: "wght" var(--w); }
-.end p { position: absolute; bottom: max(5svh, 1.5rem); font-size: clamp(1.1rem, 1.6vw, 1.5rem); opacity: 0; }
+
+/* the card */
+.post { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; visibility: hidden; }
+.card {
+  position: relative;
+  width: min(100vw - 1.5rem, 40rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  padding: 2em 1.9em 1.7em;
+  background: #fff;
+  border: 1.75px solid #000;
+  font: 400 1.5rem/1.5 "Nothing You Could Do", "Bradley Hand", "Segoe Print", cursive;
+  scrollbar-width: none;
+}
+@media (max-width: 700px) { .card { padding: 1.3em 1.2em 1.1em; } }
+.card p + p { margin-top: .6em; }
+.card .w { display: inline-block; clip-path: inset(-40% 113% -40% -12%); }
+.card svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.card path { fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; }

@@ -15,4 +15,16 @@ window.PUZZLE = {
     { clue: 'Best mom ever!', answer: 'ME', at: [11, 18], dir: 'down' },
   ],
   end: ['Happy', 'Birthday', 'Mom!'],
+  // Each line is a paragraph. {sound} plays there; {cut} gets crossed out and fades away.
+  card: [
+    ['Happy Birthday, Mom!'],
+    [
+      'You are simply the best!', { sound: 'around' },
+      'Every day, I learn something new from you: the importance of assertiveness, some new jokes for me to butcher, a new studying method from your days in high school. You are the engine that powers our family, and I appreciate every single thing you do for me.',
+      { cut: 'Now, I know what you’re thinking.', sound: 'howlong' },
+      'I enjoy our car rides to and from school on Sepulvéda, and I appreciate your willingness to listen to sports talk.', { sound: 'spit' },
+      'Like Jensen Huang, I cannot recall a great time without you. Have a great day; no one is more worthy of celebration than you.',
+    ],
+    ['Love,', { br: true }, 'Jed'],
+  ],
 };
